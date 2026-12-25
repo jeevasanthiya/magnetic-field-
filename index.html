@@ -7,9 +7,35 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="app">
-    <h1>Magnetic Field</h1>
-    <div id="game-container" class="game-container"></div>
+  <main id="app" class="app">
+    <section id="main-menu" class="main-menu" aria-labelledby="menu-title">
+      <h1 id="menu-title">Magnetic Field</h1>
+      <p id="menu-subtitle" class="menu-subtitle">Navigate the field and collect charges.</p>
+      <button id="start-btn" class="btn-primary" type="button">Start Game</button>
+    </section>
+
+    <section id="game-screen" class="game-screen" aria-label="Game Area">
+      <header id="game-header" class="game-header">
+        <h2 id="game-title" class="game-title">Magnetic Field</h2>
+        <div id="hud" class="hud" role="status" aria-live="polite">
+          <div class="hud-item">
+            <span class="hud-label">Score:</span>
+            <span id="score" class="hud-value">0</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">Timer:</span>
+            <span id="timer" class="hud-value">00:00</span>
+          </div>
+        </div>
+        <button id="menu-btn" class="btn-secondary" type="button">Menu</button>
+      </header>
+
+      <div id="game-container" class="game-container">
+        <canvas id="game-canvas" width="800" height="500">
+          Your browser does not support the HTML5 canvas element.
+        </canvas>
+      </div>
+    </section>
   </main>
   <script src="script.js"></script>
 </body>

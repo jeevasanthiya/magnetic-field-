@@ -18,8 +18,23 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1rem;
+  gap: 1.5rem;
   padding: 1.5rem;
+  width: 100%;
+  max-width: 860px;
+}
+
+.main-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: center;
+  padding: 1.5rem 2rem;
+  background-color: #1e293b;
+  border: 2px solid #334155;
+  border-radius: 8px;
+  width: 100%;
 }
 
 h1 {
@@ -27,11 +42,85 @@ h1 {
   letter-spacing: 0.04em;
 }
 
-.game-container {
-  width: 800px;
-  max-width: 90vw;
-  height: 500px;
+.menu-subtitle {
+  color: #94a3b8;
+  font-size: 0.95rem;
+}
+
+.btn-primary,
+.btn-secondary {
+  padding: 0.55rem 1.25rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background-color: #38bdf8;
+  color: #0f172a;
+}
+
+.btn-secondary {
+  background-color: #334155;
+  color: #f8fafc;
+}
+
+.game-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
   background-color: #1e293b;
   border: 2px solid #334155;
   border-radius: 8px;
+}
+
+.game-title {
+  font-size: 1.15rem;
+}
+
+.hud {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.hud-item {
+  display: flex;
+  gap: 0.4rem;
+  font-size: 0.95rem;
+}
+
+.hud-label {
+  color: #94a3b8;
+}
+
+.hud-value {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.game-container {
+  width: 100%;
+  background-color: #1e293b;
+  border: 2px solid #334155;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#game-canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
 }
