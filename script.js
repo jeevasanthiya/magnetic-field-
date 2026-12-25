@@ -12,7 +12,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const particleDensitySelect = document.getElementById("particle-density");
   const fieldGlowCheckbox = document.getElementById("field-glow");
 
+  const levelSelect = document.getElementById("level-select");
+  const levelBackBtn = document.getElementById("level-back-btn");
+  const levelCards = document.querySelectorAll(".level-card");
+
   const gameScreen = document.getElementById("game-screen");
+  const gameTitle = document.getElementById("game-title");
   const menuBtn = document.getElementById("menu-btn");
   const scoreEl = document.getElementById("score");
   const timerEl = document.getElementById("timer");
@@ -215,7 +220,43 @@ document.addEventListener("DOMContentLoaded", () => {
   // --- Navigation & Settings ---
   startBtn.addEventListener("click", () => {
     mainMenu.hidden = true;
-    gameScreen.hidden = false;
+    if (levelSelect) {
+      levelSelect.hidden = false;
+    } else {
+      gameScreen.hidden = false;
+    }
+  });
+
+  if (levelBackBtn && levelSelect) {
+    levelBackBtn.addEventListener("click", () => {
+      levelSelect.hidden = true;
+      mainMenu.hidden = false;
+      resizeMenuCanvas();
+    });
+  }
+
+  levelCards.forEach((card) => {
+    const enterLevel = () => {
+      if (card.classList.contains("is-locked")) {
+        return;
+      }
+      const levelName = card.getAttribute("data-name") || "Magnetic Field";
+      if (gameTitle) {
+        gameTitle.textContent = `Magnetic Field — ${levelName}`;
+      }
+      if (levelSelect) {
+        levelSelect.hidden = true;
+      }
+      gameScreen.hidden = false;
+    };
+
+    card.addEventListener("click", enterLevel);
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        enterLevel();
+      }
+    });
   });
 
   menuBtn.addEventListener("click", () => {

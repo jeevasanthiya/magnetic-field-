@@ -46,6 +46,69 @@
       </div>
     </section>
 
+    <section id="level-select" class="level-select" aria-labelledby="level-select-title" hidden>
+      <div class="level-select-header">
+        <div>
+          <span class="menu-eyebrow">Simulation Chambers</span>
+          <h2 id="level-select-title" class="level-select-title">Select Level</h2>
+        </div>
+        <button id="level-back-btn" class="btn-secondary" type="button">Back</button>
+      </div>
+
+      <div id="level-cards" class="level-grid">
+        <article class="level-card" data-level="1" data-name="Polarity Basics" tabindex="0" role="button" aria-label="Level 1: Polarity Basics, Unlocked">
+          <div class="level-card-top">
+            <span class="level-number">Sector 01</span>
+            <span class="level-difficulty difficulty-easy">Initiate</span>
+          </div>
+          <h3 class="level-name">Polarity Basics</h3>
+          <p class="level-desc">Master core attraction and repulsion to guide the charge.</p>
+          <div class="level-progress">
+            <div class="progress-meta">
+              <span>Progress</span>
+              <span>0%</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" style="width: 0%;"></div></div>
+          </div>
+          <span class="level-status status-unlocked">Enter Chamber</span>
+        </article>
+
+        <article class="level-card is-locked" data-level="2" data-name="Flux Vortex" aria-disabled="true" aria-label="Level 2: Flux Vortex, Locked">
+          <div class="level-card-top">
+            <span class="level-number">Sector 02</span>
+            <span class="level-difficulty difficulty-medium">Adept</span>
+          </div>
+          <h3 class="level-name">Flux Vortex</h3>
+          <p class="level-desc">Navigate dual-pole interference and oscillating field lines.</p>
+          <div class="level-progress">
+            <div class="progress-meta">
+              <span>Progress</span>
+              <span>Locked</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" style="width: 0%;"></div></div>
+          </div>
+          <span class="level-status status-locked">Locked</span>
+        </article>
+
+        <article class="level-card is-locked" data-level="3" data-name="Quantum Singularity" aria-disabled="true" aria-label="Level 3: Quantum Singularity, Locked">
+          <div class="level-card-top">
+            <span class="level-number">Sector 03</span>
+            <span class="level-difficulty difficulty-hard">Master</span>
+          </div>
+          <h3 class="level-name">Quantum Singularity</h3>
+          <p class="level-desc">Stabilize high-energy particles through extreme magnetic shear.</p>
+          <div class="level-progress">
+            <div class="progress-meta">
+              <span>Progress</span>
+              <span>Locked</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" style="width: 0%;"></div></div>
+          </div>
+          <span class="level-status status-locked">Locked</span>
+        </article>
+      </div>
+    </section>
+
     <section id="game-screen" class="game-screen" aria-label="Game Area" hidden>
       <header id="game-header" class="game-header">
         <h2 id="game-title" class="game-title">Magnetic Field</h2>
