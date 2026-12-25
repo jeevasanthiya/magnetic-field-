@@ -22,8 +22,11 @@ document.addEventListener("DOMContentLoaded", () => {
   canvas.width = LOGICAL_WIDTH;
   canvas.height = LOGICAL_HEIGHT;
 
+  let animationFrameId = null;
+  let lastTimestamp = 0;
+  let elapsedTime = 0;
+
   function drawBackground() {
-    // Deep laboratory radial gradient
     const bgGrad = ctx.createRadialGradient(
       LOGICAL_WIDTH * 0.5,
       LOGICAL_HEIGHT * 0.45,
@@ -73,12 +76,49 @@ document.addEventListener("DOMContentLoaded", () => {
     ctx.stroke();
   }
 
-  function renderScene() {
+  function update(dt) {
+    elapsedTime += dt;
+  }
+
+  function render() {
     drawBackground();
     drawScientificGrid();
   }
 
-  renderScene();
+  function gameLoop(timestamp) {
+    if (lastTimestamp === 0) {
+      lastTimestamp = timestamp;
+    }
+
+    // Delta time in seconds, clamped to prevent large jumps on tab switch
+    const dt = Math.min((timestamp - lastTimestamp) / 1000, 0.1);
+    lastTimestamp = timestamp;
+
+    update(dt);
+    render();
+
+    animationFrameId = requestAnimationFrame(gameLoop);
+  }
+
+  function startLoop() {
+    if (animationFrameId !== null) {
+      return;
+    }
+    lastTimestamp = 0;
+    animationFrameId = requestAnimationFrame(gameLoop);
+  }
+
+  function stopLoop() {
+    if (animationFrameId !== null) {
+      cancelAnimationFrame(animationFrameId);
+      animationFrameId = null;
+    }
+  }
+
+  startLoop();
+
+  window.addEventListener("beforeunload", stopLoop);
+  window.addEventListener("pagehide", stopLoop);
 
   startBtn.addEventListener("click", () => {
     console.log("Start Game clicked");
